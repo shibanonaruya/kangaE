@@ -9,7 +9,6 @@ function update() {
   document.getElementById('gasPriceText').textContent = gas + ' 円/L';
   document.getElementById('electricPriceText').textContent = electric + ' 円/kWh';
 
-  // デモ計算：5年間・年間1万km、車両価格 EV 350万円 / ガソリン車 250万円
   const ev = 350 + (50000 / 7 * electric / 10000);
   const gasoline = 250 + (50000 / 15 * gas / 10000);
   const max = 700;
@@ -29,18 +28,15 @@ function update() {
   document.getElementById('gasTotal').textContent = Math.round(gasoline) + '万円';
 }
 
-// スライダー変更時のイベント
 gasPrice.addEventListener('input', update);
 electricPrice.addEventListener('input', update);
 
-// 初期値リセット
 document.getElementById('reset').addEventListener('click', () => {
   gasPrice.value = initial.gas;
   electricPrice.value = initial.electric;
   update();
 });
 
-// タブ切り替え（グラフ / 内訳）
 document.querySelectorAll('[data-tab]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b === btn));
@@ -51,14 +47,12 @@ document.querySelectorAll('[data-tab]').forEach(btn => {
   });
 });
 
-// 新しい質問ボタン
 document.getElementById('newQuestion').addEventListener('click', () => {
   const input = document.getElementById('followInput');
   input.focus();
   input.placeholder = '図解したい内容を入力してください...';
 });
 
-// 質問送信フォーム
 document.getElementById('followForm').addEventListener('submit', e => {
   e.preventDefault();
   const input = document.getElementById('followInput');
@@ -67,7 +61,6 @@ document.getElementById('followForm').addEventListener('submit', e => {
   input.value = '';
 });
 
-// 共有ボタン
 document.getElementById('share').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(location.href);
@@ -77,7 +70,6 @@ document.getElementById('share').addEventListener('click', async () => {
   }
 });
 
-// 履歴検索フィルター
 document.getElementById('search').addEventListener('input', e => {
   const keyword = e.target.value.toLowerCase();
   document.querySelectorAll('#history button').forEach(b => {
@@ -85,5 +77,4 @@ document.getElementById('search').addEventListener('input', e => {
   });
 });
 
-// 初回描画
 update();

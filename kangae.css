@@ -26,7 +26,6 @@ body {
   min-height: 650px;
 }
 
-/* サイドバー（左） */
 .sidebar {
   background: #fff;
   border-right: 1px solid var(--line);
@@ -137,7 +136,6 @@ body {
   color: var(--green);
 }
 
-/* メインエリア（中央） */
 main {
   padding: 22px 34px;
   overflow: auto;
@@ -222,7 +220,6 @@ main {
   box-shadow: 0 1px 4px #0001;
 }
 
-/* グラフ */
 .chart {
   height: 300px;
   display: flex;
@@ -353,7 +350,6 @@ main {
   background: #526b63;
 }
 
-/* 内訳テーブル */
 .detail {
   display: none;
   padding: 18px 4px;
@@ -372,7 +368,6 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-/* 追加質問フォーム */
 .follow {
   max-width: 850px;
   margin: 18px auto 0;
@@ -402,7 +397,6 @@ main {
   cursor: pointer;
 }
 
-/* 設定パネル（右） */
 .right {
   background: #fff;
   border-left: 1px solid var(--line);
@@ -502,7 +496,6 @@ input[type="range"] {
   margin-top: 20px;
 }
 
-/* レスポンシブ対応 */
 @media (max-width: 1050px) {
   .app {
     grid-template-columns: 240px minmax(420px, 1fr);
