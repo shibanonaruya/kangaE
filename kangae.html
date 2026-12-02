@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>考綸 | AI図解アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo">✦</span>考綸</div>
+      <button class="new" id="newQuestion">＋ 新しい質問</button>
+      <input class="search" id="search" placeholder="⌕ 履歴を検索">
+      <div class="side-label">◷ 最近の図解</div>
+      <nav class="history" id="history">
+        <button class="active">電気自動車とガソリン車の違い<small>たった今</small></button>
+        <button>複利の仕組みを教えて<small>昨日</small></button>
+        <button>地球温暖化のメカニズム<small>2日前</small></button>
+        <button>円安になると何が起きる？<small>5日前</small></button>
+      </nav>
+      <div class="side-bottom">
+        <div>ⓘ 使い方</div>
+        <div>⚙ 設定</div>
+        <div class="profile">
+          <span class="avatar">♙</span>
+          <span>ゲストユーザー<br><small>Free プラン</small></span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="status"><span class="dot"></span>AIが分析した図解</div>
+        <button class="share" id="share">♧ 共有</button>
+      </div>
+
+      <section class="result">
+        <div class="result-head">
+          <span class="eyebrow">5年間の総コスト比較</span>
+          <div class="tabs">
+            <button class="active" data-tab="graph">グラフ</button>
+            <button data-tab="detail">内訳</button>
+          </div>
+        </div>
+        <h1>どちらが、どれくらいお得？</h1>
+
+        <div class="chart" id="graph">
+          <div class="y-axis">
+            <span>700</span><span>525</span><span>350</span><span>175</span><span>0</span>
+          </div>
+          <div class="plot">
+            <div class="bar-group">
+              <div class="value" id="evValue">約 458 万円</div>
+              <div class="bar ev" id="evBar" style="height:65.4%"></div>
+              <div class="bar-label">電気自動車</div>
+              <div class="bar-sub">EV</div>
+            </div>
+            <div class="bar-group">
+              <div class="value" id="gasValue">約 402 万円</div>
+              <div class="bar gas" id="gasBar" style="height:57.4%"></div>
+              <div class="bar-label">ガソリン車</div>
+              <div class="bar-sub">Gasoline</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail" id="detail">
+          <table>
+            <tr>
+              <td>車両購入費</td>
+              <td>EV：350万円</td>
+              <td>ガソリン車：250万円</td>
+            </tr>
+            <tr>
+              <td>維持・走行費</td>
+              <td id="evRunning">108万円</td>
+              <td id="gasRunning">152万円</td>
+            </tr>
+            <tr>
+              <td><b>5年間の合計</b></td>
+              <td id="evTotal">458万円</td>
+              <td id="gasTotal">402万円</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="conclusion">
+          <span class="check">✓</span>
+          <span>この条件では<strong id="winner">ガソリン車が約56万円お得</strong></span>
+          <span class="legend">
+            <i class="swatch swatch-ev"></i>購入費用
+            <i class="swatch swatch-gas"></i>維持・走行費用
+          </span>
+        </div>
+      </section>
+
+      <form class="follow" id="followForm">
+        <input id="followInput" placeholder="✦ さらに聞きたいことを入力...">
+        <button class="send">➤</button>
+      </form>
+    </main>
+
+    <aside class="right">
+      <h3>条件を変更する</h3>
+      <div class="control">
+        <div class="control-head">
+          <label for="gasPrice">ガソリン価格</label>
+          <span class="number" id="gasPriceText">183 円/L</span>
+        </div>
+        <input type="range" id="gasPrice" min="120" max="250" value="183">
+        <div class="range-labels"><span>120円</span><span>250円</span></div>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="electricPrice">電気料金</label>
+          <span class="number" id="electricPriceText">31 円/kWh</span>
+        </div>
+        <input type="range" id="electricPrice" min="15" max="60" value="31">
+        <div class="range-labels"><span>15円</span><span>60円</span></div>
+      </div>
+
+      <button class="reset" id="reset">⟳ 初期値に戻す</button>
+
+      <section class="assumptions">
+        <h4>計算の前提</h4>
+        <div><span>比較期間</span><b>5年間</b></div>
+        <div><span>EV電費</span><b>7.0 km/kWh</b></div>
+        <div><span>ガソリン車燃費</span><b>15.0 km/L</b></div>
+        <div><span>年間走行距離</span><b>10,000 km</b></div>
+        <p class="assumptions-note">※ デモ用の簡易計算です。実際の車両価格・補助金・税金等は含みません。</p>
+      </section>
+
+      <div class="ai-note"><span class="dot"></span>変更内容をグラフに反映しています</div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
