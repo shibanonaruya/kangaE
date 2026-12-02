@@ -121,6 +121,15 @@
         <div class="range-labels"><span>15円</span><span>60円</span></div>
       </div>
 
+      <div class="control">
+        <div class="control-head">
+          <label for="distance">年間走行距離</label>
+          <span class="number" id="distanceText">10,000 km</span>
+        </div>
+        <input type="range" id="distance" min="3000" max="30000" step="1000" value="10000">
+        <div class="range-labels"><span>3,000km</span><span>30,000km</span></div>
+      </div>
+
       <button class="reset" id="reset">⟳ 初期値に戻す</button>
 
       <section class="assumptions">
@@ -128,7 +137,7 @@
         <div><span>比較期間</span><b>5年間</b></div>
         <div><span>EV電費</span><b>7.0 km/kWh</b></div>
         <div><span>ガソリン車燃費</span><b>15.0 km/L</b></div>
-        <div><span>年間走行距離</span><b>10,000 km</b></div>
+        <div><span>年間走行距離</span><b id="assumptionDistance">10,000 km</b></div>
         <p class="assumptions-note">※ デモ用の簡易計算です。実際の車両価格・補助金・税金等は含みません。</p>
       </section>
 

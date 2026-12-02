@@ -1,22 +1,27 @@
 const gasPrice = document.getElementById('gasPrice');
 const electricPrice = document.getElementById('electricPrice');
-const initial = { gas: 183, electric: 31 };
+const distance = document.getElementById('distance');
+const initial = { gas: 183, electric: 31, distance: 10000 };
 
 function update() {
   const gas = Number(gasPrice.value);
   const electric = Number(electricPrice.value);
+  const annualKm = Number(distance.value);
+  const totalKm = annualKm * 5; // 5年間の総走行距離
 
   document.getElementById('gasPriceText').textContent = gas + ' 円/L';
   document.getElementById('electricPriceText').textContent = electric + ' 円/kWh';
+  document.getElementById('distanceText').textContent = annualKm.toLocaleString() + ' km';
+  document.getElementById('assumptionDistance').textContent = annualKm.toLocaleString() + ' km';
 
-  const ev = 350 + (50000 / 7 * electric / 10000);
-  const gasoline = 250 + (50000 / 15 * gas / 10000);
+  const ev = 350 + (totalKm / 7 * electric / 10000);
+  const gasoline = 250 + (totalKm / 15 * gas / 10000);
   const max = 700;
 
   document.getElementById('evValue').textContent = '約 ' + Math.round(ev) + ' 万円';
   document.getElementById('gasValue').textContent = '約 ' + Math.round(gasoline) + ' 万円';
-  document.getElementById('evBar').style.height = (ev / max * 100) + '%';
-  document.getElementById('gasBar').style.height = (gasoline / max * 100) + '%';
+  document.getElementById('evBar').style.height = Math.min(ev / max * 100, 100) + '%';
+  document.getElementById('gasBar').style.height = Math.min(gasoline / max * 100, 100) + '%';
 
   const diff = Math.round(Math.abs(ev - gasoline));
   document.getElementById('winner').textContent =
@@ -30,10 +35,12 @@ function update() {
 
 gasPrice.addEventListener('input', update);
 electricPrice.addEventListener('input', update);
+distance.addEventListener('input', update);
 
 document.getElementById('reset').addEventListener('click', () => {
   gasPrice.value = initial.gas;
   electricPrice.value = initial.electric;
+  distance.value = initial.distance;
   update();
 });
 
